@@ -1,0 +1,252 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #f0f4f8;
+  color: #333;
+}
+header {
+  background: #003d99;
+  color: white;
+  padding: 16px 24px;
+}
+header h1 {
+  font-size: 1.5rem;
+}
+header nav {
+  margin-top: 6px;
+}
+header nav a {
+  color: #a8d4ff;
+  text-decoration: none;
+  margin-right: 12px;
+}
+header nav a:hover {
+  color: white;
+}
+
+.menu-container {
+  display: flex;
+  gap: 24px;
+  padding: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.menu-card {
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  text-decoration: none;
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  width: 260px;
+}
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+.menu-card .icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.panel {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.panel h3 {
+  margin-bottom: 14px;
+  color: #003d99;
+}
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.filter-row label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  gap: 4px;
+}
+.filter-row select,
+.filter-row input[type="checkbox"] {
+  margin-top: 2px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+th {
+  background: #003d99;
+  color: white;
+  padding: 10px 8px;
+  text-align: left;
+}
+td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+tr:hover td {
+  background: #f7f9ff;
+}
+.empty {
+  text-align: center;
+  color: #999;
+  padding: 20px;
+}
+
+.status {
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.aman {
+  color: #16a34a;
+}
+.menipis {
+  color: #d97706;
+}
+.kosong {
+  color: #dc2626;
+}
+
+button {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #e2e8f0;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+button:hover {
+  background: #cbd5e1;
+}
+.btn-success {
+  background: #16a34a;
+  color: white;
+}
+.btn-success:hover {
+  background: #15803d;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.88rem;
+  gap: 4px;
+}
+.form-grid input,
+.form-grid select {
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.form-grid input:focus,
+.form-grid select:focus {
+  outline: 2px solid #003d99;
+}
+
+.input-sm {
+  width: 90px;
+  padding: 4px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+}
+.error {
+  color: #dc2626;
+  font-size: 0.88rem;
+  margin-bottom: 10px;
+}
+
+.do-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.do-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.do-nomor {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #003d99;
+}
+.badge-status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.badge-status.aman {
+  background: #dcfce7;
+  color: #16a34a;
+}
+.badge-status.menipis {
+  background: #fef3c7;
+  color: #d97706;
+}
+.badge-status.kosong {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.perjalanan {
+  list-style: none;
+  padding-left: 8px;
+}
+.perjalanan li {
+  padding: 4px 0;
+  border-left: 3px solid #003d99;
+  padding-left: 10px;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+}
+
+.detail-paket {
+  background: #f0f7ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.detail-paket ul {
+  padding-left: 20px;
+}
+
+ul li {
+  padding: 4px 0;
+}

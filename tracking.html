@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tracking DO - SITTA UT</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🚚 Tracking Delivery Order</h1>
+      <nav>
+        <a href="index.html">Home</a> |
+        <a href="stok.html">Stok Bahan Ajar</a>
+      </nav>
+    </header>
+
+    <div id="app-tracking">
+      <section class="panel">
+        <h3>Tambah Delivery Order Baru</h3>
+        <p>Nomor DO otomatis: <strong>{{ nomorDOPreview }}</strong></p>
+        <form @submit.prevent="tambahDO">
+          <div class="form-grid">
+            <label
+              >NIM*:
+              <input v-model="formDO.nim" placeholder="12345678" required
+            /></label>
+            <label
+              >Nama*:
+              <input v-model="formDO.nama" placeholder="Nama lengkap" required
+            /></label>
+            <label
+              >Ekspedisi*:
+              <select v-model="formDO.ekspedisi" required>
+                <option value="">-- Pilih --</option>
+                <option
+                  v-for="e in pengirimanList"
+                  :key="e.kode"
+                  :value="e.kode"
+                >
+                  {{ e.nama }}
+                </option>
+              </select>
+            </label>
+            <label
+              >Paket Bahan Ajar*:
+              <select v-model="formDO.paket" required>
+                <option value="">-- Pilih Paket --</option>
+                <option v-for="p in paket" :key="p.kode" :value="p.kode">
+                  {{ p.kode }} - {{ p.nama }}
+                </option>
+              </select>
+            </label>
+            <label
+              >Tanggal Kirim*:
+              <input v-model="formDO.tanggalKirim" type="date" required />
+            </label>
+            <label
+              >Total Harga:
+              <strong
+                >Rp {{ totalHargaSelected.toLocaleString('id-ID') }}</strong
+              ></label
+            >
+          </div>
+
+          <div v-if="detailPaketSelected" class="detail-paket">
+            <p><strong>Isi Paket:</strong></p>
+            <ul>
+              <li v-for="isi in detailPaketSelected.isi" :key="isi">
+                {{ isi }}
+              </li>
+            </ul>
+            <p>
+              Harga: Rp {{ detailPaketSelected.harga.toLocaleString('id-ID') }}
+            </p>
+          </div>
+
+          <p v-if="errorDO" class="error">{{ errorDO }}</p>
+          <button type="submit" class="btn-success">Kirim DO</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h3>Daftar Delivery Order ({{ doList.length }} DO)</h3>
+        <p v-if="doList.length === 0" class="empty">Belum ada data DO.</p>
+        <div v-for="(do_item, key) in doList" :key="key" class="do-card">
+          <div class="do-header">
+            <span class="do-nomor">{{ do_item.nomorDO }}</span>
+            <span :class="'badge-status ' + statusClass(do_item.status)"
+              >{{ do_item.status }}</span
+            >
+          </div>
+          <p>
+            <strong>NIM:</strong> {{ do_item.nim }} | <strong>Nama:</strong> {{
+            do_item.nama }}
+          </p>
+          <p>
+            <strong>Ekspedisi:</strong> {{ do_item.ekspedisi }} |
+            <strong>Paket:</strong> {{ do_item.paket }}
+          </p>
+          <p>
+            <strong>Tanggal Kirim:</strong> {{ do_item.tanggalKirim }} |
+            <strong>Total:</strong> Rp {{ do_item.total.toLocaleString('id-ID')
+            }}
+          </p>
+
+          <div v-if="do_item.perjalanan && do_item.perjalanan.length > 0">
+            <p><strong>Riwayat Perjalanan:</strong></p>
+            <ul class="perjalanan">
+              <li v-for="p in do_item.perjalanan" :key="p.waktu">
+                🕐 {{ p.waktu }} - {{ p.keterangan }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script src="js/tracking-app.js"></script>
+  </body>
+</html>
